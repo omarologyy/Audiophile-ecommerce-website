@@ -1,9 +1,11 @@
+"use client";
 import React from "react";
 import earphones from "@/public/images/earphones.svg";
 import headphones from "@/public/images/headphones.svg";
 import speakers from "@/public/images/speakers.svg";
 import Image from "next/image";
 import { FaAngleRight } from "react-icons/fa6";
+import { useRouter } from "next/navigation";
 
 function Gadgets() {
   const products = [
@@ -11,6 +13,23 @@ function Gadgets() {
     { image: speakers, title: "SPEAKERS" },
     { image: earphones, title: "EARPHONES" },
   ];
+
+  const router = useRouter();
+
+  // navigation helper
+  const navigateTo = (path: string) => {
+    router.push(path);
+  };
+
+  const handleHeadphones = () => {
+    navigateTo("/headphones");
+  };
+  const handleSpeakers = () => {
+    navigateTo("/speakers");
+  };
+  const handleEarphones = () => {
+    navigateTo("/earphones");
+  };
 
   return (
     <>
@@ -31,7 +50,10 @@ function Gadgets() {
               <h3 className="text-black text-[15px] font-bold tracking-wider mb-2">
                 {item.title}
               </h3>
-              <button className="flex items-center gap-2 text-[#7E7E7E] text-[13px] font-bold tracking-widest hover:text-[#D87D4A] transition-colors">
+              <button
+                onClick={handleHeadphones}
+                className="flex items-center gap-2 text-[#7E7E7E] text-[13px] font-bold tracking-widest hover:text-[#D87D4A] transition-colors"
+              >
                 SHOP <FaAngleRight className="text-button-one" />
               </button>
             </div>

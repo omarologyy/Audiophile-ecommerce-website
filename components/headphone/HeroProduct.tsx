@@ -125,7 +125,7 @@ function HeroProduct() {
       {/* TABLET VIEW */}
       <div className="hidden md:flex lg:hidden flex-col items-center w-full bg-white text-black space-y-10 py-20">
         <h1
-          className="text-start self-start ml-[40px] mt-[40px] cursor-pointer"
+          className="text-start self-start ml-10 mt-10 cursor-pointer"
           onClick={() => router.back()}
         >
           Go back
