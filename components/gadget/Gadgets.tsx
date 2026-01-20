@@ -8,19 +8,6 @@ import { FaAngleRight } from "react-icons/fa6";
 import { useRouter } from "next/navigation";
 
 function Gadgets() {
-  const products = [
-    { image: headphones, title: "HEADPHONES" },
-    { image: speakers, title: "SPEAKERS" },
-    { image: earphones, title: "EARPHONES" },
-  ];
-
-  const router = useRouter();
-
-  // navigation helper
-  const navigateTo = (path: string) => {
-    router.push(path);
-  };
-
   const handleHeadphones = () => {
     navigateTo("/headphones");
   };
@@ -29,6 +16,18 @@ function Gadgets() {
   };
   const handleEarphones = () => {
     navigateTo("/earphones");
+  };
+  const products = [
+    { image: headphones, title: "HEADPHONES", handler: handleHeadphones },
+    { image: speakers, title: "SPEAKERS", handler: handleSpeakers },
+    { image: earphones, title: "EARPHONES", handler: handleEarphones },
+  ];
+
+  const router = useRouter();
+
+  // navigation helper
+  const navigateTo = (path: string) => {
+    router.push(path);
   };
 
   return (
@@ -51,7 +50,7 @@ function Gadgets() {
                 {item.title}
               </h3>
               <button
-                onClick={handleHeadphones}
+                onClick={item.handler}
                 className="flex items-center gap-2 text-[#7E7E7E] text-[13px] font-bold tracking-widest hover:text-[#D87D4A] transition-colors"
               >
                 SHOP <FaAngleRight className="text-button-one" />
