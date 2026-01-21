@@ -6,14 +6,14 @@ import { useRouter } from "next/navigation";
 
 export default function CheckoutPage() {
   const [formData, setFormData] = useState({
-    name: "Alexei",
-    email: "alexei@gmail.com",
-    phone: "+1 (202) 555-0136",
-    address: "1137 Williams Avenue",
-    zipCode: "10001",
-    city: "New York",
-    country: "United States",
-    paymentMethod: "e-money",
+    name: "",
+    email: "",
+    phone: "",
+    address: "",
+    zipCode: "",
+    city: "",
+    country: "",
+    paymentMethod: "",
   });
 
   const [errors, setErrors] = useState({
@@ -31,7 +31,7 @@ export default function CheckoutPage() {
 
   const total = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
-    0
+    0,
   );
   const shipping = 50;
   const vat = Math.round(total * 0.2);
@@ -104,9 +104,12 @@ export default function CheckoutPage() {
                         {item.image}
                       </div>
                       <div className="flex-1">
-                        <h3 className="font-bold text-sm text-gray-900">
-                          {item.name}
-                        </h3>
+                        <input
+                          className="font-bold text-sm text-gray-900"
+                          type="text"
+                          value={formData.name}
+                          placeholder="Alexei"
+                        />
                         <p className="text-xs text-gray-500">
                           ${item.price.toLocaleString()}
                         </p>
@@ -346,10 +349,10 @@ export default function CheckoutPage() {
                   <div className="mt-6 flex items-start gap-4 p-6">
                     <Package className="w-12 h-12 text-orange-500 flex-shrink-0" />
                     <p className="text-sm text-gray-600 leading-relaxed">
-                      The 'Cash on Delivery' option enables you to pay in cash
-                      when our delivery courier arrives at your residence. Just
-                      make sure your address is correct so that your order will
-                      not be cancelled.
+                      The &apos;Cash on Delivery&apos; option enables you to pay
+                      in cash when our delivery courier arrives at your
+                      residence. Just make sure your address is correct so that
+                      your order will not be cancelled.
                     </p>
                   </div>
                 )}
