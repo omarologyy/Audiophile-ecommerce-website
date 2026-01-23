@@ -33,11 +33,11 @@ function Gadgets() {
   return (
     <>
       {/* DESKTOP VIEW */}
-      <div className="hidden lg:flex flex-row items-center justify-center mt-20 space-x-[30px]">
+      <div className="hidden lg:flex flex-row items-center justify-center mt-20 space-x-7.5">
         {products.map((item, index) => (
           <div
             key={index}
-            className="relative bg-[#F1F1F1] rounded-lg w-[327px] h-[165px] flex flex-col items-center justify-end overflow-visible"
+            className="relative bg-[#F1F1F1] rounded-lg w-81.75 h-41.25 flex flex-col items-center justify-end overflow-visible"
           >
             {/* Floating image */}
             <div className="absolute -top-10 left-1/2 transform -translate-x-1/2">

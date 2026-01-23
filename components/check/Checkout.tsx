@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Package } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 export default function CheckoutPage() {
   const [formData, setFormData] = useState({
@@ -14,6 +15,8 @@ export default function CheckoutPage() {
     city: "",
     country: "",
     paymentMethod: "",
+    eMoneyNumber: "",
+    eMoneyPin: "",
   });
 
   const [errors, setErrors] = useState({
@@ -24,9 +27,27 @@ export default function CheckoutPage() {
   const router = useRouter();
 
   const cartItems = [
-    { id: 1, name: "XX99 MK II", price: 2999, quantity: 1, image: "🎧" },
-    { id: 2, name: "XX59", price: 899, quantity: 2, image: "🎧" },
-    { id: 3, name: "YX1", price: 599, quantity: 1, image: "🎧" },
+    {
+      id: 1,
+      name: "XX99 MK II",
+      price: 2999,
+      quantity: 1,
+      image: "/images/checkoutImgs/markBlack.png",
+    },
+    {
+      id: 2,
+      name: "XX59",
+      price: 899,
+      quantity: 2,
+      image: "/images/checkoutImgs/xxWhite.png",
+    },
+    {
+      id: 3,
+      name: "YX1",
+      price: 599,
+      quantity: 1,
+      image: "/images/checkoutImgs/yx1.png",
+    },
   ];
 
   const total = cartItems.reduce(
@@ -344,10 +365,39 @@ export default function CheckoutPage() {
                     </label>
                   </div>
                 </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 items-start gap-6 mt-6">
+                  <div>
+                    <label className="block text-xs font-bold text-gray-900 mb-2">
+                      e-Money Number
+                    </label>
+                    <input
+                      type="text"
+                      name="eMoneyNumber"
+                      value={formData.eMoneyNumber}
+                      onChange={handleChange}
+                      placeholder="238521993"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-gray-900 mb-2">
+                      e-Money Pin
+                    </label>
+                    <input
+                      type="text"
+                      name="eMoneyPin"
+                      value={formData.eMoneyPin}
+                      onChange={handleChange}
+                      placeholder="6891"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none text-sm"
+                    />
+                  </div>
+                </div>
 
                 {formData.paymentMethod === "cash" && (
                   <div className="mt-6 flex items-start gap-4 p-6">
-                    <Package className="w-12 h-12 text-orange-500 flex-shrink-0" />
+                    <Package className="w-12 h-12 text-orange-500 shrink-0" />
                     <p className="text-sm text-gray-600 leading-relaxed">
                       The &apos;Cash on Delivery&apos; option enables you to pay
                       in cash when our delivery courier arrives at your
@@ -370,7 +420,19 @@ export default function CheckoutPage() {
                 {cartItems.map((item) => (
                   <div key={item.id} className="flex items-center gap-4">
                     <div className="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center text-2xl">
-                      {item.image}
+                      {/* <Image
+            src={item.image}
+            alt={item.name}
+            width={80}
+            height={80}
+            className="rounded-full"
+          /> */}
+                      <Image
+                        src={item.image}
+                        alt={item.name}
+                        width={40}
+                        height={40}
+                      />
                     </div>
                     <div className="flex-1">
                       <h3 className="font-bold text-sm text-gray-900">
